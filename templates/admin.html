@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}<h1 class="h4">Admin</h1>
+<div class="panel mb-3">
+    <table class="table">
+        <tr>
+            <th>User</th>
+            <th>Predictions</th>
+            <th>High-risk</th>
+        </tr>
+        {% for u in users %}<tr>
+            <td>{{u.username}}</td>
+            <td>{{u.n}}</td>
+            <td>{{u.h or 0}}</td>
+        </tr>{% endfor %}
+    </table>
+</div>
+<div class="row g-3">{% for name,m in metrics.items() %}<div class="col-md-6">
+        <div class="panel">
+            <h2 class="h5">{{name}}</h2>
+            {% for k,v in m.items() %}<div class="d-flex justify-content-between"><span>{{k}}</span><b>{{v}}</b></div>{%
+            endfor %}
+        </div>
+    </div>{% endfor %}
+    {% for f in ['actual_vs_predicted','confusion','roc'] %}<div class="col-md-4"><img class="img-fluid"
+            src="/static/{{f}}.png" alt="{{f}}"></div>{% endfor %}</div>{% endblock %}

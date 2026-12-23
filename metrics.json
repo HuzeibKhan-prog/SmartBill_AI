@@ -1,0 +1,15 @@
+{
+  "Linear Regression": {
+    "MAE": 23.392,
+    "MSE": 857.229,
+    "RMSE": 29.278,
+    "R2": 0.86
+  },
+  "Logistic Regression": {
+    "Accuracy": 0.927,
+    "Precision": 0.819,
+    "Recall": 0.805,
+    "F1": 0.812,
+    "ROC-AUC": 0.975
+  }
+}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}<div class="panel mx-auto" style="max-width:380px">
+    <h1 class="h4">{{'Create account' if new else 'Log in'}}</h1>
+    <form method="post">
+        <input type="hidden" name="csrf" value="{{session.csrf}}">
+        <input class="form-control my-3" name="username" placeholder="Username" required>
+        <input class="form-control my-3" name="password" type="password" placeholder="Password" required>
+        <button class="btn btn-primary w-100">{{'Create account' if new else 'Log in'}}</button>
+    </form>
+    <a class="d-block mt-3" href="{{'/login' if new else '/register'}}">{{'I already have an account' if new else
+        'Create an account'}}</a>
+</div>{% endblock %}

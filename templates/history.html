@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block body %}<h1 class="h4">Prediction history</h1>
+<div class="panel table-responsive">
+    <table class="table">
+        <tr>
+            <th>Date (UTC)</th>
+            <th>Month</th>
+            <th>Last kWh</th>
+            <th>Predicted kWh</th>
+            <th>Bill</th>
+            <th>Status</th>
+            <th>Report</th>
+        </tr>
+        {% for r in rows %}<tr>
+            <td>{{r.created}}</td>
+            <td>{{r.month}}</td>
+            <td>{{r.current_kwh|round|int}}</td>
+            <td>{{r.predicted_kwh|round|int}}</td>
+            <td>₹{{r.bill|round|int}}</td>
+            <td>{{'High' if r.high else 'Normal'}}</td>
+            <td><a href="/report/{{r.id}}">PDF</a></td>
+        </tr>
+        {% else %}<tr>
+            <td colspan="7">Nothing yet. Make your first prediction.</td>
+        </tr>{% endfor %}
+    </table>
+</div>
+{% endblock %}

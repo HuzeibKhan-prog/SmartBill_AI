@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<h1 class="h4">Your household</h1>
+<form method="post" class="panel row g-3 m-0"><input type="hidden" name="csrf" value="{{session.csrf}}">
+    {% for k,f in fields.items() %}<div class="col-md-6"><label class="form-label" for="{{k}}">{{f[0]}}</label>
+        <input class="form-control" id="{{k}}" name="{{k}}" type="number" min="{{f[1]}}" max="{{f[2]}}"
+            step="{{1 if k in ['members','acs','fridges','month'] else 'any'}}" value="{{request.form.get(k,'')}}"
+            required>
+    </div>{% endfor %}
+    <div><button class="btn btn-primary">Predict my bill</button></div>
+</form>{% endblock %}
