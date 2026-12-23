@@ -1,47 +1,186 @@
-# Smart Electricity Bill Prediction & Overload Alert System
+# ⚡ SmartBill AI – Smart Electricity Bill Prediction & Overload Alert System
 
-## Run
-    pip install -r requirements.txt
-    python train.py            # creates dataset.csv, model.joblib, metrics.json, plots
-    python app.py              # open http://127.0.0.1:5000
-    python app.py admin NAME   # make a registered user an admin
-Internet is needed for Bootstrap and Chart.js.
+SmartBill AI is a machine learning-based web application that predicts a household's next month's electricity consumption and estimated electricity bill. It also identifies the possibility of high electricity usage and generates alerts to help users monitor and manage their electricity consumption.
 
-## Architecture
-Browser -> Flask routes -> validation -> Linear + Logistic pipelines -> SQLite -> dashboard / PDF
-Files: train.py (data and ML), app.py (backend), templates/, static/.
+The system uses **Linear Regression** to predict future electricity consumption and **Logistic Regression** to classify whether a household is at high-consumption risk.
 
-## Database
-users(id, username, password hash, is_admin) 1 --- many predictions(id, user_id, created, month,
-inputs, current_kwh, predicted_kwh, bill, probability, high)
+## 🚀 Features
 
-## Dataset
-Synthetic, 3000 households, one row each. State this clearly in your report.
-The UCI "Individual Household Electric Power Consumption" set is real but covers only one home,
-so it lacks the household features needed here.
-Columns: inputs, next_kwh (regression target), bill, high_risk (next_kwh > 400 kWh).
+- **User Registration & Login:** Secure user authentication.
+- **Electricity Consumption Prediction:** Predicts next month's electricity usage in kWh.
+- **Bill Estimation:** Calculates the estimated electricity bill based on predicted consumption and tariff.
+- **High Usage Alert:** Identifies households that may exceed the defined consumption threshold.
+- **Dashboard:** Displays consumption predictions, estimated bills, and usage information.
+- **Prediction History:** Stores and displays previous prediction records.
+- **Data Visualization:** Graphs for understanding electricity consumption and model performance.
+- **Admin Panel:** Provides administrative access to manage the application.
+- **PDF Report:** Supports downloadable prediction reports.
 
-## ML steps
-1. 3% missing values are added on purpose and filled with the median.
-2. Numbers are standardised; season (from month) is one-hot encoded.
-3. 80/20 stratified split. Pipelines fit on training data only, which prevents leakage.
-4. next_kwh, bill and high_risk are never used as inputs.
-5. Tariff is not a model feature: bill = predicted kWh x tariff (flat rate, no slabs or fixed charges).
-Alert rule: probability >= 50% OR predicted kWh > 400.
+## 🤖 Machine Learning Algorithms
 
-## Test cases
-| Test | Expected |
+### 1. Linear Regression
+Used to predict the next month's electricity consumption in kWh based on household information and previous electricity usage.
+
+### 2. Logistic Regression
+Used to classify electricity consumption into normal usage or high-consumption risk.
+
+### Model Evaluation
+
+**Linear Regression:**
+- Mean Absolute Error (MAE)
+- Mean Squared Error (MSE)
+- Root Mean Squared Error (RMSE)
+- R² Score
+
+**Logistic Regression:**
+- Accuracy
+- Precision
+- Recall
+- F1-Score
+- Confusion Matrix
+- ROC-AUC Score
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
 |---|---|
-| 2 people, 0 AC, previous 150 kWh | Normal Usage |
-| 6 people, 3 AC, summer, previous 600 kWh | High Usage Risk |
-| Peak = 150% | Validation error |
-| Wrong password | Login refused |
-| Normal user opens /admin | 403 |
+| Frontend | HTML, CSS, JavaScript, Bootstrap |
+| Backend | Python, Flask |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Chart.js |
+| Database | SQLite |
+| Model Storage | Joblib |
 
-## Viva questions
-- Why two models? Linear predicts a number (kWh); Logistic predicts a class probability.
-- What is the sigmoid? 1/(1+e^-z), which maps any score to 0-1.
-- MAE vs RMSE? RMSE penalises large errors more.
-- Precision vs recall? Correct alerts among all alerts vs high users actually caught.
-- What is data leakage? Test or target information reaching training.
-- Main limitation? Synthetic data, so scores do not show real-world accuracy.
+## 📂 Project Structure
+
+```text
+SmartBill_AI/
+│
+├── app.py
+├── train.py
+├── dataset.csv
+├── model.joblib
+├── metrics.json
+├── requirements.txt
+├── README.md
+│
+├── static/
+│   ├── style.css
+│   ├── actual_vs_predicted.png
+│   ├── confusion.png
+│   └── roc.png
+│
+├── templates/
+│   ├── admin.html
+│   ├── auth.html
+│   ├── base.html
+│   ├── dashboard.html
+│   ├── history.html
+│   └── predict.html
+│
+└── app.db
+```
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/HuzeibKhan-prog/SmartBill_AI.git
+```
+
+### 2. Open the Project Folder
+
+```bash
+cd SmartBill_AI
+```
+
+### 3. Create a Virtual Environment (Optional)
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Train the Machine Learning Models
+
+```bash
+python train.py
+```
+
+This generates the dataset, trained model, evaluation metrics, and visualization plots.
+
+### 6. Run the Flask Application
+
+```bash
+python app.py
+```
+
+### 7. Open in Browser
+
+```text
+http://127.0.0.1:5000
+```
+
+## 📊 Dataset Information
+
+The project currently uses a **synthetic dataset containing 3,000 household records** for training and testing the machine learning models.
+
+The dataset includes household and electricity consumption information. The target variables include:
+
+- `next_kwh` – Next month's electricity consumption.
+- `bill` – Estimated electricity bill.
+- `high_risk` – Indicates whether predicted consumption exceeds 400 kWh.
+
+**Note:** Since the dataset is synthetic, model evaluation scores should not be considered proof of real-world prediction accuracy.
+
+## 🔍 How the System Works
+
+1. The user registers and logs into the application.
+2. The user enters household details and previous electricity consumption.
+3. Linear Regression predicts next month's electricity consumption.
+4. The system estimates the electricity bill using the entered tariff.
+5. Logistic Regression estimates the probability of high-consumption risk.
+6. The dashboard displays the prediction, estimated bill, and usage alert.
+7. The user can view previous predictions and reports.
+
+## ⚠️ Project Limitations
+
+- The current model is trained using synthetic household data.
+- Bill estimation uses a flat tariff and does not include fixed charges or slab-based pricing.
+- High-consumption alerts are based on the project's prediction rules, not actual electrical overload measurements.
+
+## 🎯 Future Enhancements
+
+- Integration with real electricity meter data.
+- Use of real-world household electricity datasets.
+- Support for different electricity tariff structures.
+- Monthly and yearly consumption comparisons.
+- More advanced machine learning models.
+- Personalized electricity-saving recommendations.
+
+## 👨‍💻 Project Information
+
+**Project Name:** SmartBill AI – Smart Electricity Bill Prediction & Overload Alert System
+
+**Project Type:** Machine Learning Based Web Application
+
+**Academic Level:** TY BSc IT Final Year Project
+
+**GitHub Repository:** https://github.com/HuzeibKhan-prog/SmartBill_AI
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star.
